@@ -31,7 +31,7 @@ button:disabled{opacity:.6;cursor:wait}
 </form>
 <script>
 (() => {   /* terisolasi: laporan yang ditulis ulang (document.write) punya variabel global sendiri, mis. DATA */
-const P = {n:600000, size:2343775, cdn:"https://cdn.jsdelivr.net/gh/sslfapa2026-Dev/plantation-intelligence-ssl@4942990e3bb02a3e027ad62fe3f546f3f2b5b587/d/dd2cbcbabb27.bin", local:"d/dd2cbcbabb27.bin"};
+const P = {n:600000, size:2357023, cdn:"https://cdn.jsdelivr.net/gh/sslfapa2026-Dev/plantation-intelligence-ssl@2958679536d0d071a5e196162359935360bb67e3/d/b1fe44aac8d0.bin", local:"d/b1fe44aac8d0.bin"};
 const $ = id => document.getElementById(id);
 const u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
 let pct = 0;
@@ -73,7 +73,7 @@ async function derive(pw) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
   return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:buf.slice(0, 16), iterations:P.n}, base, 256));
 }
-const KEYNAME = 'pi-ssl-k-dd2cbcbabb27.bin';
+const KEYNAME = 'pi-ssl-k-b1fe44aac8d0.bin';
 (async () => {                       /* sudah login di tab ini → langsung buka setelah data siap */
   const k = sessionStorage.getItem(KEYNAME);
   if (k) try { $('b').disabled = true; $('b').textContent = 'Membuka…'; await open_(u8(k)); }
